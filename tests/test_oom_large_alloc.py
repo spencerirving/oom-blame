@@ -10,7 +10,9 @@ def main() -> None:
     _ = baseline.sum().item()
 
     # Attempt a huge single allocation to trigger OutOfMemoryError
-    huge = torch.empty((4096, 4096, 64), dtype=torch.float32, device="cuda")
+    free_b, total_b = torch.cuda.mem_get_info()
+    target_elems = (total_b * 4) // 4  # ~4x total VRAM in float32
+    huge = torch.empty((target_elems,), dtype=torch.float32, device="cuda")
     _ = huge.sum().item()
 
 
