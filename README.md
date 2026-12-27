@@ -2,6 +2,9 @@
 
 Zero-config PyTorch CUDA `OutOfMemoryError` autopsy tool that tracks live GPU tensor allocations via `TorchDispatchMode`, attributes them to the user source lines that created them, and prints a concise diagnostic report when an uncaught OOM occurs.
 
+
+![oom-blame CUDA OOM autopsy output](assets/oom-blame-demo.png)
+
 ---
 
 ## Why `oom-blame`?
